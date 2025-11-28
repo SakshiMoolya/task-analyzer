@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Smart Task Analyzer - Singularium</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="hero">
+        <div class="hero-content">
+            <h1><i class="fas fa-brain"></i> Smart Task Analyzer</h1>
+            <p class="subtitle">AI-Powered Task Prioritization for Maximum Productivity</p>
+            <p class="tagline">Singularium Internship Assignment 2025</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Input Section -->
+        <section class="input-section card">
+            <div class="section-header">
+                <h2><i class="fas fa-plus-circle"></i> Add Tasks</h2>
+                <p>Enter your tasks individually or import multiple tasks at once</p>
+            </div>
+
+            <div class="input-tabs">
+                <button class="tab-btn active" data-tab="single">Single Task</button>
+                <button class="tab-btn" data-tab="bulk">Bulk Import</button>
+            </div>
+
+            <div class="tab-content" id="singleTab">
+                <form id="taskForm" class="task-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="title"><i class="fas fa-tasks"></i> Task Title</label>
+                            <input type="text" id="title" placeholder="e.g., Fix login bug" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="duedate"><i class="fas fa-calendar-alt"></i> Due Date</label>
+                            <input type="date" id="duedate" required />
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="hours"><i class="fas fa-clock"></i> Estimated Hours</label>
+                            <input type="number" id="hours" placeholder="1-20" min="1" max="20" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="importance"><i class="fas fa-star"></i> Importance (1-10)</label>
+                            <input type="number" id="importance" placeholder="1-10" min="1" max="10" required />
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="dependencies"><i class="fas fa-link"></i> Dependencies (Optional)</label>
+                        <input type="text" id="dependencies" placeholder="task1,task2 (separate by commas)" />
+                        <small class="help-text">Enter task IDs that must be completed first</small>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-plus"></i> Add Task
+                    </button>
+                </form>
+            </div>
+
+            <div class="tab-content" id="bulkTab" style="display: none;">
+                <div class="bulk-input">
+                    <h3><i class="fas fa-file-import"></i> Bulk JSON Import</h3>
+                    <textarea id="bulkTasks">[
+  {
+    "id": "1",
+    "title": "Fix login bug",
+    "duedate": "2025-11-30",
+    "estimatedhours": 3,
+    "importance": 8,
+    "dependencies": []
+  },
+  {
+    "id": "2",
+    "title": "Update UI",
+    "duedate": "2025-12-05",
+    "estimatedhours": 8,
+    "importance": 6,
+    "dependencies": ["1"]
+  }
+]</textarea>
+                    <button id="analyzeBulk" class="btn-secondary">
+                        <i class="fas fa-upload"></i> Import & Analyze
+                    </button>
+                </div>
+            </div>
+
+            <div class="strategy-section">
+                <h3><i class="fas fa-cogs"></i>Analysis Strategy</h3>
+                <div class="strategy-grid">
+                    <div class="strategy-option">
+                        <input type="radio" id="smart_balance" name="strategy" value="smart_balance" checked />
+                        <label for="smart_balance">
+                            <div class="strategy-icon">⚖️</div>
+                            <div class="strategy-info">
+                                <strong>Smart Balance</strong>
+                                <small>Balanced scoring with all factors</small>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="strategy-option">
+                        <input type="radio" id="fastest_wins" name="strategy" value="fastest_wins" />
+                        <label for="fastest_wins">
+                            <div class="strategy-icon">⚡</div>
+                            <div class="strategy-info">
+                                <strong>Fastest Wins</strong>
+                                <small>Prioritize quick tasks</small>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="strategy-option">
+                        <input type="radio" id="high_impact" name="strategy" value="high_impact" />
+                        <label for="high_impact">
+                            <div class="strategy-icon">⭐</div>
+                            <div class="strategy-info">
+                                <strong>High Impact</strong>
+                                <small>Focus on important tasks</small>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="strategy-option">
+                        <input type="radio" id="deadline_driven" name="strategy" value="deadline_driven" />
+                        <label for="deadline_driven">
+                            <div class="strategy-icon">⏰</div>
+                            <div class="strategy-info">
+                                <strong>Deadline Driven</strong>
+                                <small>Urgent tasks first</small>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Tasks Section -->
+        <section class="current-tasks card">
+            <div class="section-header">
+                <h2><i class="fas fa-list-check"></i> Current Tasks</h2>
+                <div class="task-count" id="taskCount">0 tasks</div>
+            </div>
+            <div id="taskList" class="task-list">
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    <p>No tasks added yet. Add some tasks above to get started!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="analyzeAll" class="btn-primary large">
+                <i class="fas fa-chart-line"></i> Analyze All Tasks
+            </button>
+            <button id="getSuggestions" class="btn-success large">
+                <i class="fas fa-lightbulb"></i> Get Today's Top 3
+            </button>
+            <button id="showMatrix" class="btn-info large">
+                <i class="fas fa-th"></i> Eisenhower Matrix
+            </button>
+            <button id="showDependencies" class="btn-warning large">
+                <i class="fas fa-project-diagram"></i> Dependency Graph
+            </button>
+        </div>
+
+        <!-- Output Section -->
+        <section id="outputSection" class="output-section card" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-chart-bar"></i> Analysis Results</h2>
+                <button id="clearResults" class="btn-ghost">
+                    <i class="fas fa-times"></i> Clear
+                </button>
+            </div>
+            <div id="results"></div>
+        </section>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Analyzing your tasks...</p>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
