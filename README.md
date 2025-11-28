@@ -551,16 +551,19 @@ Generates dependency graph data with cycle detection.
 ## Screenshots
 
 ### Main Interface
-*[Placeholder for screenshot showing the main task input interface with strategy selection]*
+<img width="1657" height="947" alt="Screenshot 2025-11-28 154851" src="https://github.com/user-attachments/assets/98c18455-da06-4dae-9241-9f598185e32c" />
+<img width="1642" height="942" alt="Screenshot 2025-11-28 154910" src="https://github.com/user-attachments/assets/4f3aac8c-82e0-48e2-bd0f-556dc69136c9" />
+<img width="1233" height="919" alt="Screenshot 2025-11-28 154930" src="https://github.com/user-attachments/assets/273105b7-ce71-4f30-a4c3-fc6d7019ebef" />
+
 
 ### Analysis Results
-*[Placeholder for screenshot showing prioritized task list with scores and explanations]*
+<img width="1129" height="701" alt="Screenshot 2025-11-28 154947" src="https://github.com/user-attachments/assets/8d511c3b-b48f-41dd-85b9-f33fe9452f28" />
+
 
 ### Eisenhower Matrix
-*[Placeholder for screenshot showing the 4-quadrant Eisenhower Matrix visualization]*
+<img width="1135" height="714" alt="Screenshot 2025-11-28 155000" src="https://github.com/user-attachments/assets/8cd9dce9-db83-4156-b7e0-36099b12747c" />
 
-### Dependency Graph
-*[Placeholder for screenshot showing the dependency graph with nodes and edges]*
+
 
 ---
 
